@@ -705,8 +705,8 @@ CGFloat vuAngleDeg (double vu)
         : [[[NSGradient alloc] initWithColorsAndLocations: rgb (150, 140, 116), 0.0, rgb (120, 110, 88), 1.0, nil] autorelease];
     [face drawInBezierPath: [NSBezierPath bezierPathWithRect: r] relativeCenterPosition: NSMakePoint (0.0, 0.6)];
 
-    const NSPoint pivot = NSMakePoint (NSMidX (r), NSMaxY (r) + 50.0);
-    const CGFloat arcR = 140.0;
+    const NSPoint pivot = NSMakePoint (NSMidX (r) + 4.0, NSMaxY (r) + 34.0);
+    const CGFloat arcR = 112.0;
     // scale arc, red from 0 VU up
     NSColor* blk = rgb (24, 20, 16);
     NSColor* red = rgb (200, 30, 24);
@@ -746,10 +746,10 @@ CGFloat vuAngleDeg (double vu)
         std::snprintf (s, sizeof (s), marks[k] > 0 ? "+%.0f" : "%.0f", std::fabs (marks[k]) < 0.5 ? 0.0 : marks[k]);
         if (marks[k] < 0) std::snprintf (s, sizeof (s), "%.0f", -marks[k]);
         if (marks[k] == -2 || marks[k] == -1) continue;      // as on the meter: no figures at 2 and 1 below zero
-        const NSPoint p = polar (pivot.x, pivot.y, arcR + 15.0, a);
+        const NSPoint p = polar (pivot.x, pivot.y, arcR + 14.0, a);
         drawText (s, boldFont (9.5), marks[k] > 0 ? red : blk, p.x, p.y);
     }
-    drawText ("VU", boldFont (16.0), blk, NSMinX (r) + 22.0, NSMaxY (r) - 30.0);
+    drawText ("VU", boldFont (16.0), blk, NSMinX (r) + 24.0, NSMinY (r) + 22.0);
     // percent scale under the arc
     static const int pct[] = { 0, 20, 40, 60, 80, 100 };
     for (int k = 0; k < 6; ++k)

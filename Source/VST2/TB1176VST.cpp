@@ -312,7 +312,8 @@ private:
         {
             case kDial:
             {
-                const double d = Limiter1176::dialDb (v);
+                double d = Limiter1176::dialDb (v);
+                if (d > -0.05) d = 0.0;                // never "-0.0"
                 if (d <= -199.0) std::strcpy (buf, "-inf");
                 else std::snprintf (buf, sizeof (buf), "%.1f", d);
                 break;
